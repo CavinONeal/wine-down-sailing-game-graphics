@@ -1,0 +1,4 @@
+const {Game,RAD}=await import('../js/game.js');const {STOPS,depthAt,BUOYS}=await import('../js/bay.js');
+console.log('buoys',BUOYS.length,'dry stops',STOPS.filter(s=>depthAt(s.x,s.y)<5.8).map(s=>s.n));
+for(let k=0;k<4;k++){const log=[];const g=new Game({say:t=>{if(/shift|Sit/.test(t))return;log.push(t.slice(0,46))},points(){},sound(){},finish(){},arrive(s,a){}});g.startRide();g.wind.dir=g.wind.tgt=180+k*55;const w=performance.now();let i=0;for(;i<40*1800&&g.n.visited.length<21;i++)g.step(.025);const c={};log.forEach(l=>c[l]=(c[l]||0)+1);console.log('tour',k,g.n.visited.length,(g.n.t/60).toFixed(1)+'min',(performance.now()-w|0)+'ms',JSON.stringify(c));}
+let f=null;const g=new Game({say(){},points(){},sound(){},finish(r){f=r},arrive(){}});g.startRace(5);g.n.auto=false;while(!f){const s=g.captain(.025);g.keys.left=s<-.2;g.keys.right=s>.2;const e=g.cond.e;g.keys.up=e>4;g.keys.down=e<-4;g.step(.025)}console.log('race',JSON.stringify(f));
